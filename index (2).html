@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Formations Pro — Catalogue de formations PDF</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg:        #05080f;
+    --surface:   #0d1117;
+    --surface2:  #141b24;
+    --border:    rgba(255,255,255,0.07);
+    --text:      #e8edf4;
+    --muted:     #6b7a8f;
+    --accent1:   #00c896;   /* vert émeraude */
+    --accent2:   #f59e0b;   /* or */
+    --accent3:   #3b82f6;   /* bleu vif */
+    --red:       #ef4444;
+    --serif:     'Playfair Display', Georgia, serif;
+    --sans:      'DM Sans', sans-serif;
+    --mono:      'Space Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE overlay ─────────────────────────────────── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: .5;
+  }
+
+  /* ── NAV ───────────────────────────────────────────────────── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 64px;
+    background: rgba(5,8,15,.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--mono); font-size: 13px; font-weight: 700;
+    color: var(--accent1); letter-spacing: .12em; text-transform: uppercase;
+    text-decoration: none;
+  }
+  .nav-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 20px; border-radius: 8px;
+    background: var(--accent1); color: #000;
+    font-weight: 600; font-size: 14px; text-decoration: none;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,200,150,.35); }
+
+  /* ── HERO ──────────────────────────────────────────────────── */
+  .hero {
+    position: relative; z-index: 1;
+    min-height: 94vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 80px 5vw 60px;
+    overflow: hidden;
+  }
+  .hero-glow {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0,200,150,.18) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 10% 80%, rgba(59,130,246,.12) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 90% 70%, rgba(245,158,11,.10) 0%, transparent 60%);
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 18px; border-radius: 100px;
+    border: 1px solid rgba(0,200,150,.35);
+    background: rgba(0,200,150,.08);
+    font-family: var(--mono); font-size: 12px; color: var(--accent1);
+    letter-spacing: .1em; text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeDown .8s ease both;
+  }
+  .hero-badge span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent1); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1}50%{opacity:.4} }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 6vw, 5.2rem);
+    font-weight: 900; line-height: 1.08;
+    letter-spacing: -.02em;
+    margin-bottom: 24px;
+    animation: fadeDown .9s .1s ease both;
+  }
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--accent1), #00f5c0);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p {
+    max-width: 600px; font-size: 1.15rem; color: var(--muted);
+    margin: 0 auto 40px;
+    animation: fadeDown 1s .2s ease both;
+  }
+  .hero-actions {
+    display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+    animation: fadeDown 1s .3s ease both;
+  }
+  .btn-primary {
+    padding: 16px 36px; border-radius: 12px;
+    background: var(--accent1); color: #000;
+    font-weight: 700; font-size: 1rem; text-decoration: none;
+    transition: transform .25s, box-shadow .25s;
+    box-shadow: 0 0 0 0 rgba(0,200,150,0);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,200,150,.4); }
+  .btn-secondary {
+    padding: 16px 36px; border-radius: 12px;
+    border: 1px solid var(--border); color: var(--text);
+    font-weight: 500; font-size: 1rem; text-decoration: none;
+    background: var(--surface);
+    transition: border-color .25s, background .25s;
+  }
+  .btn-secondary:hover { border-color: var(--accent1); background: rgba(0,200,150,.06); }
+
+  /* Stats hero */
+  .hero-stats {
+    display: flex; gap: 48px; margin-top: 64px; flex-wrap: wrap; justify-content: center;
+    animation: fadeDown 1s .45s ease both;
+  }
+  .stat { text-align: center; }
+  .stat-val { font-family: var(--serif); font-size: 2.4rem; font-weight: 900; color: var(--accent1); }
+  .stat-lbl { font-size: .82rem; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; margin-top: 2px; }
+
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-18px)} to{opacity:1;transform:none} }
+
+  /* ── SECTION WRAPPER ───────────────────────────────────────── */
+  section { position: relative; z-index: 1; padding: 100px 5vw; }
+  .section-label {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .18em;
+    color: var(--accent1); text-transform: uppercase; margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900; line-height: 1.15; margin-bottom: 16px;
+  }
+  .section-sub { color: var(--muted); font-size: 1.05rem; max-width: 560px; }
+
+  /* ── GRID FORMATIONS ───────────────────────────────────────── */
+  #formations { background: var(--surface); }
+  .formations-header { text-align: center; margin-bottom: 64px; }
+  .formations-header .section-sub { margin: 0 auto; }
+  .formations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%,320px), 1fr));
+    gap: 28px;
+    max-width: 1300px; margin: 0 auto;
+  }
+
+  .card {
+    position: relative; border-radius: 20px; overflow: hidden;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s;
+    display: flex; flex-direction: column;
+  }
+  .card:hover { transform: translateY(-8px); box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+
+  .card-banner {
+    width: 100%; aspect-ratio: 16/6;
+    object-fit: cover; display: block;
+  }
+  .card-banner-placeholder {
+    width: 100%; aspect-ratio: 16/6;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+  }
+
+  .card-accent { height: 3px; width: 100%; }
+  .card-body { padding: 28px; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+
+  .card-badge {
+    display: inline-block; padding: 4px 12px; border-radius: 100px;
+    font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+    font-weight: 700;
+  }
+  .card-title {
+    font-family: var(--serif); font-size: 1.45rem; font-weight: 700; line-height: 1.25;
+  }
+  .card-desc { font-size: .92rem; color: var(--muted); line-height: 1.6; }
+
+  .card-modules {
+    display: flex; flex-direction: column; gap: 6px;
+    padding: 16px; border-radius: 12px;
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--border);
+    font-size: .85rem; color: var(--muted);
+  }
+  .card-modules li { list-style: none; display: flex; align-items: center; gap: 8px; }
+  .card-modules li::before { content: '›'; font-weight: 700; }
+
+  .card-footer {
+    padding: 20px 28px; border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(0,0,0,.2);
+  }
+  .price-old {
+    font-size: .85rem; color: var(--muted); text-decoration: line-through; margin-bottom: 2px;
+  }
+  .price {
+    font-family: var(--serif); font-size: 1.8rem; font-weight: 900;
+    line-height: 1;
+  }
+  .price-sub { font-size: .8rem; color: var(--muted); margin-top: 2px; }
+  .btn-card {
+    padding: 12px 24px; border-radius: 10px;
+    font-weight: 700; font-size: .9rem; text-decoration: none;
+    transition: transform .2s, box-shadow .2s;
+    white-space: nowrap;
+  }
+  .btn-card:hover { transform: translateY(-2px); }
+
+  /* ── PACK PROMO ────────────────────────────────────────────── */
+  #pack {
+    background: linear-gradient(135deg, #0a1628 0%, #051020 100%);
+  }
+  .pack-inner {
+    max-width: 900px; margin: 0 auto;
+    border-radius: 24px; overflow: hidden;
+    border: 1px solid rgba(0,200,150,.25);
+    box-shadow: 0 0 80px rgba(0,200,150,.08);
+  }
+  .pack-top {
+    background: linear-gradient(135deg, rgba(0,200,150,.12), rgba(59,130,246,.08));
+    padding: 52px 56px;
+    display: flex; gap: 40px; align-items: center; flex-wrap: wrap;
+    border-bottom: 1px solid rgba(0,200,150,.2);
+  }
+  .pack-text { flex: 1; min-width: 240px; }
+  .pack-tag {
+    display: inline-block; padding: 4px 14px; border-radius: 100px;
+    background: var(--accent1); color: #000;
+    font-family: var(--mono); font-size: 11px; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .pack-title {
+    font-family: var(--serif); font-size: 2.2rem; font-weight: 900;
+    line-height: 1.15; margin-bottom: 12px;
+  }
+  .pack-desc { color: var(--muted); font-size: .95rem; }
+  .pack-price-box { text-align: center; }
+  .pack-old { font-size: .9rem; color: var(--muted); text-decoration: line-through; }
+  .pack-price { font-family: var(--serif); font-size: 3.5rem; font-weight: 900; color: var(--accent1); line-height: 1; }
+  .pack-economy {
+    display: inline-block; margin-top: 8px; padding: 4px 14px; border-radius: 100px;
+    background: rgba(0,200,150,.15); color: var(--accent1);
+    font-size: .82rem; font-weight: 600;
+  }
+  .pack-includes {
+    padding: 36px 56px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;
+  }
+  .pack-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 14px 16px; border-radius: 12px;
+    background: rgba(255,255,255,.03); border: 1px solid var(--border);
+  }
+  .pack-item-icon { font-size: 1.4rem; flex-shrink: 0; }
+  .pack-item-name { font-weight: 600; font-size: .9rem; margin-bottom: 2px; }
+  .pack-item-sub { font-size: .8rem; color: var(--muted); }
+  .pack-cta {
+    padding: 0 56px 40px;
+    display: flex; gap: 16px; flex-wrap: wrap; align-items: center;
+  }
+  .btn-pack {
+    padding: 18px 42px; border-radius: 12px;
+    background: var(--accent1); color: #000;
+    font-weight: 700; font-size: 1.05rem; text-decoration: none;
+    transition: transform .25s, box-shadow .25s;
+    box-shadow: 0 4px 20px rgba(0,200,150,.3);
+  }
+  .btn-pack:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(0,200,150,.45); }
+  .pack-guarantee {
+    display: flex; align-items: center; gap: 8px;
+    font-size: .85rem; color: var(--muted);
+  }
+  .pack-guarantee span { font-size: 1.1rem; }
+
+  /* ── WHY ───────────────────────────────────────────────────── */
+  #pourquoi { background: var(--bg); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px; max-width: 1100px; margin: 56px auto 0;
+  }
+  .why-card {
+    padding: 32px; border-radius: 16px;
+    background: var(--surface2); border: 1px solid var(--border);
+    transition: border-color .3s;
+  }
+  .why-card:hover { border-color: rgba(0,200,150,.3); }
+  .why-icon { font-size: 2.2rem; margin-bottom: 16px; }
+  .why-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 8px; }
+  .why-text { font-size: .9rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── TÉMOIGNAGES ───────────────────────────────────────────── */
+  #temoignages { background: var(--surface); }
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px; max-width: 1100px; margin: 56px auto 0;
+  }
+  .testi-card {
+    padding: 28px; border-radius: 16px;
+    background: var(--surface2); border: 1px solid var(--border);
+    position: relative;
+  }
+  .testi-quote {
+    font-family: var(--serif); font-size: 3.5rem;
+    color: var(--accent1); line-height: .6;
+    margin-bottom: 12px; opacity: .6;
+  }
+  .testi-text { font-size: .95rem; color: var(--muted); line-height: 1.7; margin-bottom: 20px; }
+  .testi-stars { color: var(--accent2); font-size: 1rem; margin-bottom: 12px; letter-spacing: 2px; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+  }
+  .testi-name { font-weight: 600; font-size: .9rem; }
+  .testi-role { font-size: .8rem; color: var(--muted); }
+
+  /* ── FAQ ───────────────────────────────────────────────────── */
+  #faq { background: var(--bg); }
+  .faq-list { max-width: 760px; margin: 56px auto 0; display: flex; flex-direction: column; gap: 12px; }
+  .faq-item {
+    border-radius: 14px; border: 1px solid var(--border);
+    background: var(--surface2); overflow: hidden;
+  }
+  .faq-q {
+    width: 100%; padding: 20px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: none; border: none; color: var(--text);
+    font-family: var(--sans); font-size: 1rem; font-weight: 600;
+    cursor: pointer; text-align: left; gap: 16px;
+    transition: color .2s;
+  }
+  .faq-q:hover { color: var(--accent1); }
+  .faq-arrow { flex-shrink: 0; transition: transform .3s; font-size: 1.2rem; }
+  .faq-item.open .faq-arrow { transform: rotate(45deg); }
+  .faq-a {
+    max-height: 0; overflow: hidden;
+    transition: max-height .4s ease, padding .3s;
+    font-size: .93rem; color: var(--muted); line-height: 1.7;
+    padding: 0 24px;
+  }
+  .faq-item.open .faq-a { max-height: 300px; padding: 0 24px 20px; }
+
+  /* ── CTA FINALE ────────────────────────────────────────────── */
+  #cta-final {
+    background: linear-gradient(135deg, #001a10, #000d1a);
+    text-align: center;
+    padding: 120px 5vw;
+    position: relative; overflow: hidden;
+  }
+  #cta-final::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(0,200,150,.12), transparent 70%);
+    pointer-events: none;
+  }
+  .cta-title {
+    font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 900; line-height: 1.1; margin-bottom: 20px;
+    position: relative; z-index: 1;
+  }
+  .cta-sub { color: var(--muted); font-size: 1.1rem; max-width: 540px; margin: 0 auto 40px; position: relative; z-index: 1; }
+  .cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+
+  /* ── FOOTER ────────────────────────────────────────────────── */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 32px 5vw;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    font-size: .85rem; color: var(--muted);
+    position: relative; z-index: 1;
+  }
+  .footer-logo { font-family: var(--mono); font-size: 12px; color: var(--accent1); font-weight: 700; letter-spacing: .1em; }
+
+  /* ── UTILS ─────────────────────────────────────────────────── */
+  .divider {
+    border: none;
+    height: 1px;
+    background: var(--border);
+    margin: 0;
+  }
+
+  /* ── RESPONSIVE ────────────────────────────────────────────── */
+  @media (max-width: 640px) {
+    .pack-top { padding: 32px 24px; }
+    .pack-includes { padding: 24px; }
+    .pack-cta { padding: 0 24px 32px; }
+    nav { padding: 0 4vw; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Formation Pro</a>
+  <a class="nav-cta" href="#formations">Voir les formations →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-badge"><span></span> Catalogue 2025 — Formations PDF Professionnelles</div>
+  <h1>Formez-vous.<br><em>Transformez</em> votre avenir.</h1>
+  <p>Des formations PDF complètes, pratiques et immédiatement applicables sur les thématiques les plus demandées. Accès instantané après achat.</p>
+  <div class="hero-actions">
+    <a href="#formations" class="btn-primary">Explorer les formations</a>
+    <a href="#pack" class="btn-secondary">Voir le pack complet</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-val">4</div><div class="stat-lbl">Formations</div></div>
+    <div class="stat"><div class="stat-val">20+</div><div class="stat-lbl">Modules</div></div>
+    <div class="stat"><div class="stat-val">100%</div><div class="stat-lbl">Pratique</div></div>
+    <div class="stat"><div class="stat-val">PDF</div><div class="stat-lbl">Téléchargement immédiat</div></div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- FORMATIONS -->
+<section id="formations">
+  <div class="formations-header">
+    <div class="section-label">Notre catalogue</div>
+    <h2 class="section-title">Choisissez votre formation</h2>
+    <p class="section-sub">Chaque formation est conçue pour vous donner des résultats concrets, dès le premier module.</p>
+  </div>
+
+  <div class="formations-grid">
+
+    <!-- CARD 1 — Entrepreneuriat -->
+    <div class="card" style="--c:#f59e0b">
+      <div class="card-banner-placeholder" style="background:linear-gradient(135deg,#1a237e,#303f9f)">📈</div>
+      <div class="card-accent" style="background:linear-gradient(90deg,#f59e0b,#fbbf24)"></div>
+      <div class="card-body">
+        <span class="card-badge" style="background:rgba(245,158,11,.15);color:#f59e0b">Entrepreneuriat</span>
+        <h3 class="card-title">Lancer & Développer son Entreprise</h3>
+        <p class="card-desc">Du mindset entrepreneur au business model rentable. Apprenez à valider une idée, construire votre offre et attirer vos premiers clients.</p>
+        <ul class="card-modules">
+          <li>Mindset & Fondamentaux entrepreneuriaux</li>
+          <li>Validation d'idée & méthode MVP</li>
+          <li>Business Model Canvas & Finances</li>
+          <li>Marketing digital & techniques de vente</li>
+          <li>Plan de lancement en 90 jours</li>
+        </ul>
+      </div>
+      <div class="card-footer">
+        <div>
+          <div class="price-old">10 000 FCFA</div>
+          <div class="price" style="color:#f59e0b">6 500 <span style="font-size:1rem;font-family:var(--sans)">FCFA</span></div>
+          <div class="price-sub">PDF · 7 pages · 5 modules</div>
+        </div>
+        <a href="https://wa.me/221778046987?text=Bonjour%2C%20je%20veux%20commander%20la%20formation%20ENTREPRENEURIAT%20(6%20500%20FCFA).%20Je%20vais%20envoyer%20le%20paiement%20sur%20Wave%2FOrange%20Money%20au%2077%20804%2069%2087" target="_blank" class="btn-card" style="background:#f59e0b;color:#000">Acheter →</a>
+      </div>
+    </div>
+
+    <!-- CARD 2 — Irrigation -->
+    <div class="card" style="--c:#00c896">
+      <div class="card-banner-placeholder" style="background:linear-gradient(135deg,#0d3b66,#1976d2)">💧</div>
+      <div class="card-accent" style="background:linear-gradient(90deg,#00c896,#00f5c0)"></div>
+      <div class="card-body">
+        <span class="card-badge" style="background:rgba(0,200,150,.15);color:#00c896">Agriculture</span>
+        <h3 class="card-title">Installation & Maintenance des Systèmes d'Irrigation</h3>
+        <p class="card-desc">Maîtrisez la conception, l'installation et l'entretien des systèmes d'irrigation modernes pour optimiser vos rendements agricoles.</p>
+        <ul class="card-modules">
+          <li>Fondamentaux & besoins en eau des cultures</li>
+          <li>Types de systèmes & composants essentiels</li>
+          <li>Conception & dimensionnement du réseau</li>
+          <li>Installation pas-à-pas (5 étapes)</li>
+          <li>Maintenance préventive & dépannage</li>
+        </ul>
+      </div>
+      <div class="card-footer">
+        <div>
+          <div class="price-old">10 000 FCFA</div>
+          <div class="price" style="color:#00c896">6 500 <span style="font-size:1rem;font-family:var(--sans)">FCFA</span></div>
+          <div class="price-sub">PDF · 10 pages · 5 modules</div>
+        </div>
+        <a href="https://wa.me/221778046987?text=Bonjour%2C%20je%20veux%20commander%20la%20formation%20IRRIGATION%20(6%20500%20FCFA).%20Je%20vais%20envoyer%20le%20paiement%20sur%20Wave%2FOrange%20Money%20au%2077%20804%2069%2087" target="_blank" class="btn-card" style="background:#00c896;color:#000">Acheter →</a>
+      </div>
+    </div>
+
+    <!-- CARD 3 — Hydraulique -->
+    <div class="card" style="--c:#3b82f6">
+      <div class="card-banner-placeholder" style="background:linear-gradient(135deg,#004d40,#00796b)">⚙️</div>
+      <div class="card-accent" style="background:linear-gradient(90deg,#3b82f6,#60a5fa)"></div>
+      <div class="card-body">
+        <span class="card-badge" style="background:rgba(59,130,246,.15);color:#3b82f6">Hydraulique</span>
+        <h3 class="card-title">Conception & Dimensionnement des Systèmes Hydrauliques</h3>
+        <p class="card-desc">Maîtrisez les calculs hydrauliques, le dimensionnement des pompes et la conception complète des réseaux d'eau sous pression.</p>
+        <ul class="card-modules">
+          <li>Hydraulique générale & équation de Bernoulli</li>
+          <li>Calcul des pertes de charge (Darcy-Weisbach)</li>
+          <li>Pompes : courbes H-Q & sélection</li>
+          <li>Méthodologie de conception réseau</li>
+          <li>Automatisation & télégestion IoT</li>
+        </ul>
+      </div>
+      <div class="card-footer">
+        <div>
+          <div class="price-old">12 000 FCFA</div>
+          <div class="price" style="color:#3b82f6">8 000 <span style="font-size:1rem;font-family:var(--sans)">FCFA</span></div>
+          <div class="price-sub">PDF · 7 pages · 5 modules</div>
+        </div>
+        <a href="https://wa.me/221778046987?text=Bonjour%2C%20je%20veux%20commander%20la%20formation%20HYDRAULIQUE%20(8%20000%20FCFA).%20Je%20vais%20envoyer%20le%20paiement%20sur%20Wave%2FOrange%20Money%20au%2077%20804%2069%2087" target="_blank" class="btn-card" style="background:#3b82f6;color:#fff">Acheter →</a>
+      </div>
+    </div>
+
+    <!-- CARD 4 — Finances -->
+    <div class="card" style="--c:#22c55e">
+      <div class="card-banner-placeholder" style="background:linear-gradient(135deg,#1b5e20,#2e7d32)">💰</div>
+      <div class="card-accent" style="background:linear-gradient(90deg,#22c55e,#4ade80)"></div>
+      <div class="card-body">
+        <span class="card-badge" style="background:rgba(34,197,94,.15);color:#22c55e">Finances</span>
+        <h3 class="card-title">Maîtriser sa Gestion Financière Personnelle</h3>
+        <p class="card-desc">Budget, épargne, investissement et construction de revenus passifs. La roadmap complète vers la liberté financière adaptée au contexte africain.</p>
+        <ul class="card-modules">
+          <li>Fondations financières & rapport à l'argent</li>
+          <li>Budget 50/30/20 & méthode des 6 comptes</li>
+          <li>Éliminer les dettes (Snowball vs Avalanche)</li>
+          <li>Pyramide des investissements & intérêts composés</li>
+          <li>7 sources de revenus passifs</li>
+        </ul>
+      </div>
+      <div class="card-footer">
+        <div>
+          <div class="price-old">10 000 FCFA</div>
+          <div class="price" style="color:#22c55e">6 500 <span style="font-size:1rem;font-family:var(--sans)">FCFA</span></div>
+          <div class="price-sub">PDF · 7 pages · 5 modules</div>
+        </div>
+        <a href="https://wa.me/221778046987?text=Bonjour%2C%20je%20veux%20commander%20la%20formation%20GESTION%20FINANCIERE%20(6%20500%20FCFA).%20Je%20vais%20envoyer%20le%20paiement%20sur%20Wave%2FOrange%20Money%20au%2077%20804%2069%2087" target="_blank" class="btn-card" style="background:#22c55e;color:#000">Acheter →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- PACK PROMO -->
+<section id="pack">
+  <div class="pack-inner">
+    <div class="pack-top">
+      <div class="pack-text">
+        <div class="pack-tag">🔥 Offre Pack — Économisez 35%</div>
+        <h2 class="pack-title">Les 4 Formations<br>en un seul pack</h2>
+        <p class="pack-desc">Accédez à l'intégralité de notre catalogue à un prix exceptionnel. Entrepreneuriat, Irrigation, Hydraulique et Finances — tout pour réussir.</p>
+      </div>
+      <div class="pack-price-box">
+        <div class="pack-old">42 000 FCFA</div>
+        <div class="pack-price">27 000</div>
+        <div style="color:var(--muted);font-size:.9rem;margin-top:4px">FCFA</div>
+        <div class="pack-economy">Vous économisez 15 000 FCFA</div>
+      </div>
+    </div>
+    <div class="pack-includes">
+      <div class="pack-item">
+        <div class="pack-item-icon">📈</div>
+        <div>
+          <div class="pack-item-name">Entrepreneuriat</div>
+          <div class="pack-item-sub">7 pages · 5 modules</div>
+        </div>
+      </div>
+      <div class="pack-item">
+        <div class="pack-item-icon">💧</div>
+        <div>
+          <div class="pack-item-name">Irrigation</div>
+          <div class="pack-item-sub">10 pages · 5 modules</div>
+        </div>
+      </div>
+      <div class="pack-item">
+        <div class="pack-item-icon">⚙️</div>
+        <div>
+          <div class="pack-item-name">Hydraulique</div>
+          <div class="pack-item-sub">7 pages · 5 modules</div>
+        </div>
+      </div>
+      <div class="pack-item">
+        <div class="pack-item-icon">💰</div>
+        <div>
+          <div class="pack-item-name">Gestion Financière</div>
+          <div class="pack-item-sub">7 pages · 5 modules</div>
+        </div>
+      </div>
+    </div>
+    <div class="pack-cta">
+      <a href="https://wa.me/221778046987?text=Bonjour%2C%20je%20veux%20commander%20le%20PACK%20COMPLET%204%20formations%20(27%20000%20FCFA).%20Je%20vais%20envoyer%20le%20paiement%20sur%20Wave%2FOrange%20Money%20au%2077%20804%2069%2087" target="_blank" class="btn-pack">Obtenir le Pack Complet →</a>
+      <div class="pack-guarantee">
+        <span>💛</span> Wave : <strong>77 804 69 87</strong> &nbsp;|&nbsp;
+        <span>🟠</span> Orange Money : <strong>77 804 69 87</strong> &nbsp;|&nbsp;
+        <span>💬</span> WhatsApp : <strong>77 804 69 87</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- POURQUOI -->
+<section id="pourquoi">
+  <div class="section-label">Nos engagements</div>
+  <h2 class="section-title">Pourquoi choisir<br>nos formations ?</h2>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">⚡</div>
+      <div class="why-title">Accès immédiat</div>
+      <div class="why-text">Téléchargez vos PDF dès la confirmation du paiement. Aucune attente, disponible 24h/24 sur tous vos appareils.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🎯</div>
+      <div class="why-title">Contenu 100% pratique</div>
+      <div class="why-text">Chaque module contient des outils directement applicables : tableaux, formules, checklists, plans d'action.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🌍</div>
+      <div class="why-title">Adapté au contexte africain</div>
+      <div class="why-text">Exemples, chiffres et recommandations pensés pour la réalité du marché sénégalais et ouest-africain.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📱</div>
+      <div class="why-title">Paiement mobile accepté</div>
+      <div class="why-text">Wave, Orange Money, Free Money, carte bancaire. Nous acceptons tous les modes de paiement locaux.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🔄</div>
+      <div class="why-title">Mises à jour incluses</div>
+      <div class="why-text">Votre achat inclut toutes les futures mises à jour du document. Le savoir évolue, vos formations aussi.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💬</div>
+      <div class="why-title">Support WhatsApp</div>
+      <div class="why-text">Une question sur le contenu ? Notre équipe vous répond via WhatsApp dans les 24h ouvrées.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- TÉMOIGNAGES -->
+<section id="temoignages">
+  <div style="text-align:center; margin-bottom:0">
+    <div class="section-label">Ils nous font confiance</div>
+    <h2 class="section-title">Ce qu'en disent nos clients</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">La formation entrepreneuriat m'a permis de structurer mon idée de business en quelques jours. Le Business Model Canvas expliqué de façon aussi simple, c'est rare !</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:rgba(245,158,11,.15)">👨🏾</div>
+        <div>
+          <div class="testi-name">Moussa D.</div>
+          <div class="testi-role">Entrepreneur, Dakar</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">En tant qu'agriculteur, la formation irrigation m'a économisé des heures de recherche. J'ai pu dimensionner mon système goutte-à-goutte tout seul !</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:rgba(0,200,150,.15)">👨🏾‍🌾</div>
+        <div>
+          <div class="testi-name">Ibrahima S.</div>
+          <div class="testi-role">Agriculteur, Saint-Louis</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">J'ai pris le pack complet et c'est clairement le meilleur investissement de l'année. La formation finances a changé ma façon de gérer mon salaire.</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:rgba(34,197,94,.15)">👩🏾</div>
+        <div>
+          <div class="testi-name">Aïssatou B.</div>
+          <div class="testi-role">Salariée, Thiès</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- FAQ -->
+<section id="faq">
+  <div style="text-align:center">
+    <div class="section-label">Questions fréquentes</div>
+    <h2 class="section-title">Tout ce que vous<br>devez savoir</h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Comment recevoir mes formations après paiement ?
+        <span class="faq-arrow">+</span>
+      </button>
+      <div class="faq-a">Dès que votre paiement est confirmé, vous recevrez un lien de téléchargement immédiat par email ou WhatsApp. Les fichiers PDF sont disponibles instantanément, 24h/24.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Quels moyens de paiement acceptez-vous ?
+        <span class="faq-arrow">+</span>
+      </button>
+      <div class="faq-a">Nous acceptons Wave, Orange Money, Free Money, les cartes bancaires (Visa/Mastercard) et les virements bancaires. Pour le paiement mobile, envoyez simplement votre numéro et nous vous envoyons une demande.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Les formations sont-elles adaptées aux débutants ?
+        <span class="faq-arrow">+</span>
+      </button>
+      <div class="faq-a">Oui ! Chaque formation commence par les fondamentaux et progresse vers les concepts avancés. Aucun prérequis technique n'est nécessaire, sauf pour la formation hydraulique qui requiert des notions de base en mathématiques.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Puis-je partager les formations avec d'autres personnes ?
+        <span class="faq-arrow">+</span>
+      </button>
+      <div class="faq-a">Chaque achat est pour usage personnel uniquement. Pour les entreprises ou équipes souhaitant former plusieurs personnes, contactez-nous pour des tarifs groupes avantageux.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Y a-t-il une garantie satisfait ou remboursé ?
+        <span class="faq-arrow">+</span>
+      </button>
+      <div class="faq-a">Nous offrons une garantie de 7 jours. Si vous n'êtes pas satisfait du contenu, contactez-nous par WhatsApp et nous vous remboursons intégralement, sans question.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Les formations seront-elles mises à jour ?
+        <span class="faq-arrow">+</span>
+      </button>
+      <div class="faq-a">Oui ! Toutes les mises à jour futures sont incluses dans votre achat. Vous serez notifié par email ou WhatsApp dès qu'une nouvelle version est disponible, avec un lien de téléchargement gratuit.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- CTA FINALE -->
+<section id="cta-final">
+  <h2 class="cta-title">Prêt à investir<br>dans votre savoir ?</h2>
+  <p class="cta-sub">Rejoignez des centaines de professionnels qui ont déjà transformé leur pratique grâce à nos formations.</p>
+  <div class="cta-actions">
+    <a href="#formations" class="btn-primary">Choisir une formation</a>
+    <a href="https://wa.me/221778046987?text=Bonjour%2C%20je%20veux%20des%20informations%20sur%20vos%20formations" target="_blank" class="btn-secondary">Nous contacter sur WhatsApp</a>
+  </div>
+</section>
+
+<!-- COMMENT PAYER -->
+<section style="background:var(--surface2);padding:60px 5vw;position:relative;z-index:1;">
+  <div style="max-width:800px;margin:0 auto;text-align:center;">
+    <div class="section-label">Simple & Rapide</div>
+    <h2 class="section-title" style="margin-bottom:40px;">Comment commander ?</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-bottom:40px;">
+      <div style="padding:28px 20px;border-radius:16px;background:var(--surface);border:1px solid var(--border);">
+        <div style="font-size:2rem;margin-bottom:12px;">1️⃣</div>
+        <div style="font-weight:700;margin-bottom:8px;">Cliquez "Acheter"</div>
+        <div style="font-size:.88rem;color:var(--muted);">Choisissez votre formation et cliquez sur le bouton</div>
+      </div>
+      <div style="padding:28px 20px;border-radius:16px;background:var(--surface);border:1px solid var(--border);">
+        <div style="font-size:2rem;margin-bottom:12px;">2️⃣</div>
+        <div style="font-weight:700;margin-bottom:8px;">Envoyez le paiement</div>
+        <div style="font-size:.88rem;color:var(--muted);">Via <strong style="color:#f59e0b;">💛 Wave</strong> ou <strong style="color:#f97316;">🟠 Orange Money</strong> au<br/><strong style="color:#fff;font-size:1rem;">77 804 69 87</strong></div>
+      </div>
+      <div style="padding:28px 20px;border-radius:16px;background:var(--surface);border:1px solid var(--border);">
+        <div style="font-size:2rem;margin-bottom:12px;">3️⃣</div>
+        <div style="font-weight:700;margin-bottom:8px;">Recevez votre PDF</div>
+        <div style="font-size:.88rem;color:var(--muted);">On vous envoie le lien de téléchargement sur WhatsApp en moins de 30 min</div>
+      </div>
+    </div>
+    <div style="padding:24px 32px;border-radius:16px;background:rgba(0,200,150,.08);border:1px solid rgba(0,200,150,.25);display:inline-block;">
+      <div style="font-size:.9rem;color:var(--muted);margin-bottom:8px;">Numéro unique pour payer ET discuter</div>
+      <div style="font-size:1.6rem;font-weight:900;color:var(--accent1);">+221 77 804 69 87</div>
+      <div style="font-size:.85rem;color:var(--muted);margin-top:6px;">💛 Wave &nbsp;·&nbsp; 🟠 Orange Money &nbsp;·&nbsp; 💬 WhatsApp</div>
+    </div>
+  </div>
+</section>
+<hr class="divider"/>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Formation Pro · 2025</div>
+  <div>💛 Wave : <strong style="color:#fff">77 804 69 87</strong> &nbsp;|&nbsp; 🟠 Orange Money : <strong style="color:#fff">77 804 69 87</strong></div>
+  <div><a href="https://wa.me/221778046987" target="_blank" style="color:var(--accent1);text-decoration:none">📞 WhatsApp : +221 77 804 69 87</a></div>
+</footer>
+
+<script>
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// Animate cards on scroll
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      e.target.style.animation = `fadeDown .6s ${i * .1}s ease both`;
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: .1 });
+document.querySelectorAll('.card, .why-card, .testi-card').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
